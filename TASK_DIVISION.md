@@ -21,13 +21,14 @@ This document outlines the collaborative work division for our machine learning 
 ## Phase 2: Baseline Model ($M0$) & Single Neuron ($M1$)
 
 ### AZEMO LEKANE CAREL
-* **Baseline Model ($M0$):** Train a Scikit-learn classifier (like Logistic Regression) on the training set.
-* **Baseline Evaluation:** Evaluate $M0$ on the validation set and compute baseline accuracy and confusion matrix.
+* **Baseline Model ($M0$):** Majority-class baseline (always predicts the training-set majority class).
+* **Reference Model (LR):** Train a Scikit-learn Logistic Regression with balanced class weights on the training set, as a check for $M1$.
+* **Baseline Evaluation:** Evaluate $M0$ and LR on the validation set (accuracy, precision, recall, F1, ROC-AUC, confusion matrix).
 
 ### KUIATE MESSADO MATHIEU
 * **PyTorch Setup:** Convert DataFrames into PyTorch Tensors and instantiate `TensorDataset` and `DataLoader`.
-* **Single Neuron Architecture ($M1$):** Build the single-layer linear model using PyTorch (`nn.Linear` and `nn.Sigmoid`).
-* **Training & Loss Loop ($M1$):** Code the training loop with Binary Cross-Entropy loss (`BCELoss`) and an optimizer (Adam/SGD) to train the neuron.
+* **Single Neuron Architecture ($M1$):** Build the single-layer linear model using PyTorch (`nn.Linear(8, 1)`, outputting a logit).
+* **Training & Loss Loop ($M1$):** Code the shared training function with class-weighted `BCEWithLogitsLoss`, Adam and early stopping; compare weighted vs. unweighted training.
 
 ---
 
@@ -38,18 +39,18 @@ This document outlines the collaborative work division for our machine learning 
 * **Forward/Backward Passes:** Set up the forward propagation and backpropagation pipeline for $M2$.
 
 ### KUIATE MESSADO MATHIEU
-* **Hyperparameter Tuning:** Test different learning rates, batch sizes, and hidden unit dimensions.
-* **Regularization:** Implement dropout layers or weight decay to prevent overfitting.
-* **Model Comparison Check:** Run validation evaluations to compare $M0$, $M1$, and $M2$ side-by-side.
+* **Hyperparameter Tuning:** Test different learning rates, batch sizes, and hidden unit dimensions (5 seeds per configuration).
+* **Regularization:** Test dropout and weight decay on the best stage-1 configuration.
+* **Model Comparison Check:** Choose decision thresholds on validation and compare $M0$, LR, $M1$, and $M2$ side-by-side; run repeated cross-validation as a robustness check.
 
 ---
 
 ## Phase 4: Final Evaluation, Comparison & Documentation
 
 ### AZEMO LEKANE CAREL
-* **Test Set Evaluation:** Run the final unseen test set through the trained models ($M0$, $M1$, and $M2$).
-* **Core Metrics Calculation:** Compute final Precision, Recall, F1-Score, and Accuracy matrices.
+* **Test Set Evaluation:** Run the final unseen test set through the trained models ($M0$, LR, $M1$, and $M2$).
+* **Core Metrics Calculation:** Compute final Accuracy, Precision, Recall, F1, ROC-AUC and PR-AUC, plus confusion matrices and the validation-vs-test comparison.
 
 ### KUIATE MESSADO MATHIEU
-* **Comparative Visualizations:** Generate loss curves, ROC/AUC curves, and performance comparison bar charts.
-* **Repository & Code Polish:** Write the final model summary and usage instructions for the GitHub repository `README.md`.
+* **Comparative Visualizations:** Generate loss curves, ROC and precision–recall curves, and performance comparison bar charts.
+* **Repository & Code Polish:** Write the final model summary, results and usage instructions in the GitHub repository `README.md`.
